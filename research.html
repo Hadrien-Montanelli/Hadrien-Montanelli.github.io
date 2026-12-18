@@ -6,14 +6,14 @@ title: Research
 
     <h3>Research interests</h3>
 
-    <p>My general research interests lie in <a href="https://en.wikipedia.org/wiki/Numerical_methods_for_partial_differential_equations">numerical methods for PDEs</a> and <a href="https://en.wikipedia.org/wiki/Integral_equation">integral equations</a>, <a href="https://en.wikipedia.org/wiki/Inverse_problem">inverse problems</a>, scientific <a href="https://en.wikipedia.org/wiki/Machine_learning">machine learning</a>, and <a href="https://en.wikipedia.org/wiki/Approximation_theory">approximation theory</a>. More generally, my background is in <a href="https://en.wikipedia.org/wiki/Numerical_analysis">numerical analysis</a> and <a href="https://en.wikipedia.org/wiki/Computational_science">scientific computing</a>. I highlight below my contributions to the following four topics:</p>
+    <p>My general research interests lie in <a href="https://en.wikipedia.org/wiki/Numerical_methods_for_partial_differential_equations">numerical methods for PDEs</a> and <a href="https://en.wikipedia.org/wiki/Integral_equation">integral equations</a>, <a href="https://en.wikipedia.org/wiki/Inverse_problem">inverse problems</a>, scientific <a href="https://en.wikipedia.org/wiki/Machine_learning">machine learning</a>, and <a href="https://en.wikipedia.org/wiki/Approximation_theory">approximation theory</a>. More generally, my background is in <a href="https://en.wikipedia.org/wiki/Numerical_analysis">numerical analysis</a> and <a href="https://en.wikipedia.org/wiki/Computational_science">scientific computing</a>. I highlight below my contributions to the following five topics:</p>
 
     <ul>
     <li>Scientific Machine Learning;</li>
-    <li>Inverse Scattering Problems;</a></li>
-    <li>Boundary Element Methods;</a></li>
-    <li>Neural Network Approximation Theory;</a></li>
-    <li>Spectral Methods.</a></li>
+    <li>Inverse Scattering Problems;</li>
+    <li>Boundary Element Methods;</li>
+    <li>Neural Network Approximation Theory;</li>
+    <li>Spectral Methods.</li>
     </ul>
 
     <hr class="solid">
@@ -35,25 +35,27 @@ title: Research
 
         <h4>Results</h4>
 
-        <p>In 2026, with Victor Chenu and Houssem Haddar, we introduced a neural operator framework for inverse acoustic scattering. The starting point is the linear sampling method, a classical technique for reconstructing obstacles from far-field measurements. In its standard form, this method relies on Tikhonov regularization with Morozov's discrepancy principle, which is robust but computationally expensive and requires prior knowledge of the noise level.</p>
+        <p>In 2026, with Victor Chenu and Houssem Haddar, we proposed to regularize the linear sampling method with a neural network. The linear sampling method reconstructs obstacles from far-field measurements by solving an ill-posed linear system at each sampling point. This system is usually regularized with Tikhonov regularization, with the parameter chosen by Morozov's discrepancy principle. As the noise level increases, however, the contrast of the resulting indicator decreases, and Morozov's principle requires solving a nonlinear equation at each sampling point.</p>
 
-        <p>Our approach combines learning and inversion in a hybrid way. A neural operator, implemented as a DeepONet with a fixed radial-basis-function trunk, maps the noisy far-field matrix to a preliminary indicator function that captures the location and shape of the scatterer. A second neural network predicts the noise level, and the two outputs are then used to define a regularization function for the linear sampling method. In this way, the learned model does not replace the inversion algorithm: it informs and strengthens it.</p>
+        <p>Our starting point was the observation that Morozov's parameter often resembles an indicator function of the obstacles. We therefore trained simple multilayer perceptrons (MLPs) and convolutional neural networks (CNNs) to predict such an indicator from the noisy far-field data, and rescaled it within Morozov's bounds to define a spatially varying Tikhonov parameter. The networks are trained in under two minutes on a laptop, on sound-soft disks only, yet they generalize to unseen shapes, multiple obstacles, impedance boundary conditions, and noise levels from 1% to 50%.</p>
 
-        <p>This philosophy is important to me. Rather than treating inverse scattering as a black-box image reconstruction problem, we use machine learning to inject learned information into a mathematically grounded method. The resulting approach preserves the interpretability and robustness of the linear sampling method, while reducing the cost of parameter selection and improving practicality. Our numerical experiments in two dimensions show that the method produces accurate reconstructions and can significantly accelerate the linear sampling method workflow.</p>
+        <p>This philosophy is important to me: the network does not replace the inversion algorithm, it informs it. Since the network only selects the regularization parameter, the final indicator is still a linear sampling indicator computed from the measured data. Compared with Morozov's principle, the network-guided method keeps the accuracy on the boundary of the obstacles while filling them much better, and it is two to three times faster. The linear sampling step also acts as a safeguard: it recovers the obstacles that the network misses, although it cannot remove obstacles that the network wrongly predicts.</p>
 
         <div class="publication">
 
           <h4>Collaborators</h4>
 
-          <p><a href="https://victor-chenu.github.io/">Victor Chenu</a> &amp; <a href="https://perso.ensta-paris.fr/~haddar/">Houssem Haddar</a> (Inria)</p>
+          <p>Victor Chenu &amp; <a href="https://perso.ensta-paris.fr/~haddar/">Houssem Haddar</a> (Inria)</p>
 
           <h4>Software</h4>
 
-          <p>spectra &mdash; Python toolbox for inverse scattering (to be released)</p>
+          <p><a href="https://github.com/Hadrien-Montanelli/spectra">spectra</a> &mdash; Python package for solving 2D inverse scattering problems</p>
 
           <h4>Papers</h4>
 
-          <p>2026 &nbsp; <i><b>A neural operator framework for solving inverse scattering problems</b></i>&nbsp;&nbsp;<a href="https://arxiv.org/pdf/2602.24147"><mark>arXiv</mark></a></p>
+          <p>2027 &nbsp; <i><b>Unrolling algorithms for inverse acoustic medium problems (in prep.)</b></i></p>
+          <p>2027 &nbsp; <i><b>Network-guided solution of inverse acoustic source problems (in prep.)</b></i></p>
+          <p>2026 &nbsp; <i><b>Network-guided regularization of the linear sampling method</b></i>&nbsp;&nbsp;<a href="https://arxiv.org/pdf/2602.24147"><mark>arXiv</mark></a></p>
 
         </div>
 
@@ -84,7 +86,9 @@ title: Research
 
         <p>In 2024, we extended it to the case of data generated by small random scatterers&mdash;a seemingly simple yet powerful model of a random medium that allowed us to apply the linear sampling method in a novel manner.</p>
 
-        <p>In 2026, we generalized it to handle random refractive indices modeled by stationary Gaussian processes.</p>
+        <p>In 2026, with Esteban Jung, we extended the linear sampling method for random sources to elastic waves, with data generated by randomly distributed point forces whose positions and polarizations are unknown. Elastic waves come in two types, compressional (P) and shear (S), which travel at different speeds, so cross-correlations reproduce the imaginary part of the near-field operator only if the sources are equipartitioned, i.e., if they illuminate the medium with P and S waves in a specific ratio. We introduced a correlation tensor that can be computed from the receiver data alone, and proved a Helmholtz&ndash;Kirchhoff identity for cross-correlations with an explicit bias for an arbitrary distribution of polarizations. Systematic deviations from equipartition produce a bias of first order, while random polarization errors with zero mean produce a bias of second order only. We then justified the linear sampling method with the imaginary near-field operator, and validated it with numerical experiments in two dimensions.</p>
+
+        <p>We are now extending the acoustic method to data generated by a thin random scattering layer.</p>
 
         <div class="row">
           <div class="column">
@@ -117,21 +121,23 @@ title: Research
 
           <h4>Collaborators</h4>
 
-          <p> <a href="https://josselin-garnier.org/">Josselin Garnier</a> (École Polytechnique), <a href="https://perso.ensta-paris.fr/~giovangigli/">Laure Giovangigli</a> (ENSTA), <a href="https://perso.ensta-paris.fr/~haddar/">Houssem Haddar</a> (Inria)</p>
+          <p> <a href="https://josselin-garnier.org/">Josselin Garnier</a> (École Polytechnique), <a href="https://perso.ensta-paris.fr/~giovangigli/">Laure Giovangigli</a> (ENSTA), <a href="https://perso.ensta-paris.fr/~haddar/">Houssem Haddar</a> (Inria), Esteban Jung (ENSTA)</p>
 
           <h4>Software</h4>
 
+          <p><a href="https://github.com/Hadrien-Montanelli/spectra">spectra</a> &mdash; Python package for solving 2D acoustic and elastic inverse scattering problems</p>
           <p><a href="https://github.com/Hadrien-Montanelli/lsmlab">lsmlab</a> &mdash; MATLAB package for solving inverse acoustic problems with the LSM</p>
 
           <h4>Papers</h4>
 
-          <p>2026 &nbsp; <i><b>The linear sampling method for data generated by random refractive indices (in prep.)</b></i></p>
+          <p>2027 &nbsp; <i><b>The linear sampling method for data generated by a thin random scattering layer (in prep.)</b></i></p>
+          <p>2026 &nbsp; <i><b>The linear sampling method for random sources in elasticity (submitted)</b></i></p>
+          <p>2026 &nbsp; <i><b>Network-guided regularization of the linear sampling method</b></i>&nbsp;&nbsp;<a href="https://arxiv.org/pdf/2602.24147"><mark>arXiv</mark></a></p>
           <p>2024 &nbsp; <i><b>The linear sampling method for data generated by small random scatterers</b></i>&nbsp;&nbsp;<a href="https://epubs.siam.org/doi/abs/10.1137/24M1650417"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/2403.19482.pdf"><mark>arXiv</mark></a></p>
           <p>2023 &nbsp; <i><b>The linear sampling method for random sources</b></i>&nbsp;&nbsp;<a href="https://epubs.siam.org/doi/full/10.1137/22M1531336"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/2210.15560.pdf"><mark>arXiv</mark></a></p>
 
           <h4>Blog posts</h4>
 
-          <p>2026 &nbsp;The linear sampling method for data generated by random refractive indices (in prep.)</p>
           <p>2024 &nbsp; <a href="2024-02-04.html">The linear sampling method for small random scatterers</a></p>
           <p>2022 &nbsp; <a href="2022-11-04.html">The linear sampling method for random sources</a></p>
 
@@ -168,7 +174,7 @@ title: Research
 
         <p>These algorithms were extended to the strongly singular case in 2024. Implementations in C++ and Python can be found in the <a href="https://gitlab.labos.polytechnique.fr/leprojetcastor/fembem">fembem</a> and <a href="https://github.com/Hadrien-Montanelli/singintpy">singintpy</a> packages.</p>
 
-        <p>In 2025, we established improved convergence rates for curved boundary element methods applied to the 3D Laplace and Helmholtz equations with smooth geometry and data. Our analysis relied on a precise analysis of the consistency error of the underlying perturbed bilinear and sesquilinear forms.</p>
+        <p>In 2026, with Luiz Faria and Pierre Marchand, we established improved convergence rates for curved boundary element methods applied to the 3D Laplace and Helmholtz equations with smooth geometry and data. The numerical error comes from two sources: the approximation of the unknown with piecewise polynomials of degree \(m\), and the approximation of the surface with curved elements of degree \(\ell\). We proved that the pointwise error away from the surface decays like \(h^{2m+3} + h^{\ell+1}\) for the single-layer formulation, and like \(h^{2m+2} + h^{\ell}\) for the double-layer and combined field formulations, where \(h\) is the mesh size. These rates improve on the results available since N&eacute;d&eacute;lec's pioneering work in 1976, and they come from a precise estimate of the consistency errors introduced by the perturbed bilinear and sesquilinear forms. They tell practitioners how to choose \(m\) and \(\ell\) so that both errors decay at the same rate. Our experiments with curved triangles up to order four confirmed these rates, and also revealed a geometric superconvergence of order \(h^{\ell+2}\) for even \(\ell\), which we do not yet understand.</p>
 
         <div class="row">
           <div class="column">
@@ -201,13 +207,13 @@ title: Research
 
           <h4>Papers</h4>
 
-          <p>2025 &nbsp; <i><b>Convergence rates of curved boundary element methods for the 3D Laplace and Helmholtz equations</b></i>&nbsp;&nbsp;<a href="https://arxiv.org/pdf/2507.13955"><mark>arXiv</mark></a></p>
-          <p>2023 &nbsp; <i><b>Computing singular and near-singular integrals over curved boundary elements: The strongly singular case</b></i>&nbsp;&nbsp;<a href="https://epubs.siam.org/doi/full/10.1137/23M1605594"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/2309.17039.pdf"><mark>arXiv</mark></a></p>
+          <p>2026 &nbsp; <i><b>Convergence rates of curved boundary element methods for the 3D Laplace and Helmholtz equations</b></i>&nbsp;&nbsp;<a href="https://arxiv.org/pdf/2507.13955"><mark>arXiv</mark></a></p>
+          <p>2024 &nbsp; <i><b>Computing singular and near-singular integrals over curved boundary elements: The strongly singular case</b></i>&nbsp;&nbsp;<a href="https://epubs.siam.org/doi/full/10.1137/23M1605594"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/2309.17039.pdf"><mark>arXiv</mark></a></p>
           <p>2022 &nbsp; <i><b>Computing weakly singular and near-singular integrals over curved boundary elements</b></i>&nbsp;&nbsp;<a href="https://epubs.siam.org/doi/epdf/10.1137/21M1462027"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/2111.13151.pdf"><mark>arXiv</mark></a></p>
 
           <h4>Blog posts</h4>
 
-          <p>2026 &nbsp; Convergence rates of curved boundary element methods (in prep.)</a></p>
+          <p>2026 &nbsp; <a href="2026-08-09.html">Convergence rates of curved boundary elements</a></p>
           <p>2023 &nbsp; <a href="2023-10-02.html">Strongly singular integrals over curved elements</a></p>
           <p>2023 &nbsp; <a href="2023-02-12.html">Finite-boundary element coupling in MATLAB</a></p>
           <p>2021 &nbsp; <a href="2021-11-25.html">Weakly singular integrals over curved elements</a></p>
@@ -296,7 +302,7 @@ title: Research
 
         <h4>Background</h4>
 
-        <p>Orthogonal polynomials lie at the heart of scientific computing. In the last ten years, there has been a renewed interest in their properties, which has contributed to the development of more efficient algorithms. In particular, asymptotic expansions and the exploitation of sparsity and low-rank structure in recurrence relations have been some of the key ingredients in the design of packages such as <a href="https://www.chebfun.org/">chebfun</a> (MATLAB), <a href="https://github.com/JuliaApproximation/ApproxFun.jl">approxfun</a> (Julia), and <a href=https://dedalus-project.org/">dedalus</a> (Python), which have automated the computation with orthogonal polynomials for approximating functions via interpolation, computing integrals via quadrature, and solving differential equations via spectral methods.</p>
+        <p>Orthogonal polynomials lie at the heart of scientific computing. In the last ten years, there has been a renewed interest in their properties, which has contributed to the development of more efficient algorithms. In particular, asymptotic expansions and the exploitation of sparsity and low-rank structure in recurrence relations have been some of the key ingredients in the design of packages such as <a href="https://www.chebfun.org/">chebfun</a> (MATLAB), <a href="https://github.com/JuliaApproximation/ApproxFun.jl">approxfun</a> (Julia), and <a href="https://dedalus-project.org/">dedalus</a> (Python), which have automated the computation with orthogonal polynomials for approximating functions via interpolation, computing integrals via quadrature, and solving differential equations via spectral methods.</p>
 
         <p>These packages are particularly relevant to the astrophysics, computational fluid dynamics, and biology communities, where simple geometries such as the sphere are prevalent. For example, nonlinear advection equations on the sphere, such as the shallow water equations, are of significant importance in atmospheric numerical modeling, while reaction-diffusion equations in a spherical shell are widely used as a model for convection patterns within the Earth's mantle, as well as for the modeling of morphogenesis in embryos. On top of these standard local differential equations, their nonlocal integral analogs are becoming more and more popular to model a wide range of phenomena in these communities.</p>
 
@@ -330,7 +336,7 @@ title: Research
         $$
         u_t = \mathcal{L}u + \mathcal{N}(u), \quad u(0,\boldsymbol{x})=u_0(\boldsymbol{x}),
         $$
-        where \(u(t,\boldsymbol{x})\) is a function of time \(t\) and space \(\boldsymbol{x}\), \(\mathcal{L}\) is a linear differential operator on a spatial domain in one, two or three periodic space dimensions and \(\mathcal{N}\) is a nonlinear operator of lower order. My colleague and I compared 30 high-order exponential integrators and showed that is it hard to beat one of the simplest integrators. Implementations in the <a href="https://github.com/chebfun/chebfun">chebfun</a> MATLAB package allow one to compute the solutions of many PDEs quickly and accurately (<code>spin</code> code). We also implemented some of these integrators in the <a href="https://github.com/Hadrien-Montanelli/chebpy">chebpy</a> Python package.</p>
+        where \(u(t,\boldsymbol{x})\) is a function of time \(t\) and space \(\boldsymbol{x}\), \(\mathcal{L}\) is a linear differential operator on a spatial domain in one, two or three periodic space dimensions and \(\mathcal{N}\) is a nonlinear operator of lower order. My colleague and I compared 30 high-order exponential integrators and showed that it is hard to beat one of the simplest integrators. Implementations in the <a href="https://github.com/chebfun/chebfun">chebfun</a> MATLAB package allow one to compute the solutions of many PDEs quickly and accurately (<code>spin</code> code). We also implemented some of these integrators in the <a href="https://github.com/Hadrien-Montanelli/chebpy">chebpy</a> Python package.</p>
 
         <center>
           <img src="assets/images/blog/iconic.png" class="img-responsive">
@@ -359,7 +365,7 @@ title: Research
         \mathcal{L}_\delta u(\boldsymbol{x}) = \int_{\mathbb{S}^2} \rho_\delta(\vert\boldsymbol{x}-\boldsymbol{y}\vert)
         [u(\boldsymbol{y}) - u(\boldsymbol{x})]\,d\Omega(\boldsymbol{y}),
         $$
-        where\(\rho_\delta\) is a suitably defined (singular) nonlocal kernel. We presented algorithms for solving PDEs involving such operators with spectral accuracy in space and high-order accuracy in time. These are based on the diagonalization of the nonlocal operators, the high-accuracy computation of their eigenvalues, a fast spherical harmonic transform, and exponential integrators.</p>
+        where \(\rho_\delta\) is a suitably defined (singular) nonlocal kernel. We presented algorithms for solving PDEs involving such operators with spectral accuracy in space and high-order accuracy in time. These are based on the diagonalization of the nonlocal operators, the high-accuracy computation of their eigenvalues, a fast spherical harmonic transform, and exponential integrators.</p>
 
         <center>
           <img src="assets/images/blog/nonlocalpdesphere.jpg" class="img-responsive">
@@ -381,7 +387,7 @@ title: Research
 
           <h4>Papers</h4>
 
-          <p>2026 &nbsp; <i><b>Nonlocal vector calculus on the sphere</b></i>&nbsp;&nbsp;<a href="https://www.worldscientific.com/doi/10.1142/S021820252650034X"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/2505.12372.pdf"><mark>arXiv</mark></a>
+          <p>2026 &nbsp; <i><b>Nonlocal vector calculus on the sphere</b></i>&nbsp;&nbsp;<a href="https://www.worldscientific.com/doi/10.1142/S021820252650034X"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/2505.12372.pdf"><mark>arXiv</mark></a></p>
           <p>2020 &nbsp; <i><b>Solving periodic semilinear stiff PDEs in 1D, 2D and 3D with exponential integrators</b></i>&nbsp;&nbsp;<a href="https://www.sciencedirect.com/science/article/abs/pii/S037847542030210X"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/1604.08900.pdf"><mark>arXiv</mark></a></p>
           <p>2018 &nbsp; <i><b>Spherical caps in cell polarization</b></i>&nbsp;&nbsp;<a href="https://www.cell.com/biophysj/fulltext/S0006-3495(18)30672-6"><mark>doi</mark></a></p>
           <p>2018 &nbsp; <i><b>A spectral method for nonlocal diffusion operators on the sphere</b></i>&nbsp;&nbsp;<a href="https://www.sciencedirect.com/science/article/pii/S0021999118304029"><mark>doi</mark></a> <a href="https://arxiv.org/pdf/1801.04902.pdf"><mark>arXiv</mark></a></p>                 
@@ -396,7 +402,7 @@ title: Research
           <p>2020 &nbsp; <a href="2020-05-19.html">Exponential integrators for stiff PDEs</a></p>
           <p>2018 &nbsp; <a href="2018-12-05.html">Computer-assisted proofs for PDEs</a></p>
           <p>2018 &nbsp; <a href="2018-02-27.html">Spherical caps in cell polarization</a></p>
-          <p>2018 &nbsp; <a href="2018-01-25.html">Solving nonlocal equtions on the sphere</a></p>
+          <p>2018 &nbsp; <a href="2018-01-25.html">Solving nonlocal equations on the sphere</a></p>
           <p>2018 &nbsp; <a href="2018-01-04.html">Gibbs phenomenon and Cesàro mean</a></p>
           <p>2017 &nbsp; <a href="2017-10-26.html">Solving PDEs on the sphere</a></p>
           <p>2017 &nbsp; <a href="2017-10-09.html">When planets dance</a></p>
